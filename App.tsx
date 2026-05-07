@@ -4,9 +4,7 @@ import { TouchableOpacity, View, Text, StyleSheet } from 'react-native';
 export default function App() {
 
   const [agua, setAgua] = useState<number>(0);
-
   const [darkMode, setDarkMode] = useState<boolean>(false);
-
   const meta = 2000;
 
   function adicionarAgua(): void {
@@ -26,37 +24,21 @@ export default function App() {
   const metaAtingida = agua >= meta;
 
   return (
-    <View
-      style={[
-        styles.container,
-        darkMode ? styles.darkContainer : styles.lightContainer
-      ]}
-    >
+    <View style={[ styles.container, darkMode ? styles.darkContainer : styles.lightContainer
+      ]}>
 
-      <View
-        style={[
-          styles.box,
-          metaAtingida && styles.metaBox
-        ]}
-      >
-
-        <Text style={styles.titulo}>
-          💧Contador de Água💧
-        </Text>
-
-        <Text
-          style={[
-            styles.valor,
-            darkMode ? styles.darkText : styles.LightText
+      <View style={[ styles.box, metaAtingida && styles.metaBox
+    ]}>
+        <Text style={styles.titulo}>💧Contador de Água💧</Text>
+        
+        <Text style={[ styles.valor, darkMode ? styles.darkText : styles.LightText
           ]}
         >
           {agua} ml
         </Text>
 
         <Text
-          style={[
-            styles.metaTexto,
-            darkMode ? styles.darkText : styles.LightText
+          style={[ styles.metaTexto, darkMode ? styles.darkText : styles.LightText
           ]}
         >
           Meta diária: {meta} ml
@@ -67,48 +49,33 @@ export default function App() {
         </Text>
 
         <TouchableOpacity
-          style={[
-            styles.button,
-            darkMode ? styles.darkButton : styles.lightButton
+          style={[styles.button, darkMode ? styles.darkButton : styles.lightButton
           ]}
           onPress={adicionarAgua}
         >
-          <Text style={styles.buttonText}>
-            ➕ Beber Água ➕
-          </Text>
+          <Text style={styles.buttonText}>➕ Beber Água ➕</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={[
-            styles.button,
-            darkMode ? styles.darkButton : styles.lightButton
+          style={[styles.button, darkMode ? styles.darkButton : styles.lightButton
           ]}
           onPress={removerAgua}
         >
-          <Text style={styles.buttonText}>
-            ➖ Remover Água ➖
-          </Text>
+          <Text style={styles.buttonText}>➖ Remover Água ➖</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity
-          style={[
-            styles.button,
-            darkMode ? styles.darkButton : styles.lightButton
+        <TouchableOpacity style={[ styles.button, darkMode ? styles.darkButton : styles.lightButton
           ]}
           onPress={() => setDarkMode(!darkMode)}
         >
-          <Text style={styles.buttonText}>
-            ☀️/🌙 Trocar Tema
-          </Text>
+          <Text style={styles.buttonText}>☀️/🌙 Trocar Tema</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
           style={styles.resetButton}
           onPress={resetarAgua}
         >
-          <Text style={styles.buttonText}>
-            ❌ Resetar ❌
-          </Text>
+          <Text style={styles.buttonText}>❌ Resetar ❌</Text>
         </TouchableOpacity>
 
       </View>
